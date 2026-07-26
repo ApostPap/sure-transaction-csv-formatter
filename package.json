@@ -1,0 +1,29 @@
+{
+  "name": "sure-transaction-file-formatter",
+  "private": true,
+  "version": "1.0.0",
+  "homepage": "https://apostpapad.com",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@fontsource/fira-mono": "^5.3.0",
+    "@fontsource/fira-sans": "^5.3.0",
+    "@fontsource/fira-sans-condensed": "^5.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tsx": "^4.19.3",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

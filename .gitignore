@@ -1,0 +1,17 @@
+node_modules
+dist
+.vercel
+*.local
+tsconfig.tsbuildinfo
+
+# local AI-tooling artifacts
+.codex/
+.impeccable/
+.claude/
+
+# not part of the published project
+docs/
+
+# personal bank exports — never commit real statements
+Κινήσεις*.xlsx
+Κινήσεις*.csv
