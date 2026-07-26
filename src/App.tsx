@@ -13,10 +13,10 @@ signage.
 
 STORY: Visitor arrives with a bank export, sees the route (Export →
 Convert → Import), trusts the official no-upload notice, drops the file,
-leaves through the green ΕΞΟΔΟΣ with a Sure-ready CSV. Piraeus files are
-recognized automatically; any other bank maps its columns in the
-ΑΝΤΙΣΤΟΙΧΙΣΗ panel. UI prose is localised (EN default, EL); the bilingual
-signage pairs stay bilingual in both locales, like real Athens signs.
+leaves through the green Exit sign with a Sure-ready CSV. Piraeus files are
+recognized automatically; any other bank maps its columns in the mapping
+panel. UI is fully localised (EN default, EL) — signage caps included, so
+English mode shows no Greek and Greek mode no English.
 
 FIRST VIEWPORT: Signage band with roundel + privacy notice; route diagram
 with "you are here"; headline; the platform dropzone with yellow edge.
@@ -235,7 +235,7 @@ export default function App() {
               S
             </span>
             <span className="wordmark">
-              <span className="wordmark-el">ΜΟΡΦΟΠΟΙΗΤΗΣ ΣΥΝΑΛΛΑΓΩΝ</span>
+              <span className="wordmark-el">{t.tagline}</span>
               <span className="wordmark-en">{t.appName}</span>
             </span>
           </div>
@@ -259,7 +259,7 @@ export default function App() {
             <div className="notice" role="note" aria-label={t.privacyAria}>
               <LockPicto />
               <span className="notice-text">
-                <span className="notice-el">ΧΩΡΙΣ ΑΠΟΣΤΟΛΗ ΔΕΔΟΜΕΝΩΝ</span>
+                <span className="notice-el">{t.noticeCaps}</span>
                 <span className="notice-en">{t.notice}</span>
               </span>
             </div>
@@ -274,23 +274,20 @@ export default function App() {
           <ol className="route-stations">
             <li className="station">
               <span className="station-dot" aria-hidden="true" />
-              <span className="station-el">ΕΞΑΓΩΓΗ</span>
               <span className="station-en">{t.stationExport}</span>
               <span className="station-cap">{t.stationExportCap}</span>
             </li>
             <li className={`station${ready ? '' : ' here'}`}>
               <span className="station-dot" aria-hidden="true" />
-              <span className="station-el">ΜΕΤΑΤΡΟΠΗ</span>
               <span className="station-en">{t.stationConvert}</span>
               <span className="station-cap">{t.stationConvertCap}</span>
-              {!ready && <HereMarker label={t.hereMarker} />}
+              {!ready && <HereMarker label={t.hereCaps} />}
             </li>
             <li className={`station${ready ? ' here' : ''}`}>
               <span className="station-dot" aria-hidden="true" />
-              <span className="station-el">ΕΙΣΑΓΩΓΗ</span>
               <span className="station-en">{t.stationImport}</span>
               <span className="station-cap">{t.stationImportCap}</span>
-              {ready && <HereMarker label={t.hereMarker} />}
+              {ready && <HereMarker label={t.hereCaps} />}
             </li>
           </ol>
         </nav>
@@ -328,7 +325,7 @@ export default function App() {
               <span className="picto-square" aria-hidden="true">
                 <ArrowDownPicto />
               </span>
-              <p className="platform-el">ΑΠΟΘΕΣΗ ΑΡΧΕΙΟΥ</p>
+              <p className="platform-el">{t.dropCaps}</p>
               <p className="platform-en">{t.dropMain}</p>
               <p className="platform-cap">{t.dropCap}</p>
               <span className="platform-edge" aria-hidden="true" />
@@ -356,9 +353,7 @@ export default function App() {
             </span>
             <div className="filebar-actions">
               <label className="bank-field">
-                <span className="field-label">
-                  ΤΡΑΠΕΖΑ <i>{lang === 'en' ? t.bankLabel : ''}</i>
-                </span>
+                <span className="field-label">{t.bankCaps}</span>
                 <select
                   className="select"
                   value={bank}
@@ -390,7 +385,7 @@ export default function App() {
         {readError && (
           <div className="service-notice" role="alert">
             <p className="service-head">
-              <span className="service-el">ΔΙΑΚΟΠΗ</span> {t.errReadHead}
+              <span className="service-el">{t.serviceCaps}</span> {t.errReadHead}
             </p>
             <div className="service-body">
               <p>{readError}</p>
@@ -402,7 +397,7 @@ export default function App() {
         {file && bank === 'piraeus' && piraeusError && (
           <div className="service-notice" role="alert">
             <p className="service-head">
-              <span className="service-el">ΔΙΑΚΟΠΗ</span> {t.errPiraeusHead}
+              <span className="service-el">{t.serviceCaps}</span> {t.errPiraeusHead}
             </p>
             <div className="service-body">
               <p>{piraeusError}</p>
@@ -415,7 +410,7 @@ export default function App() {
         {file && bank === 'other' && cfg && (
           <section className="mapping" aria-label={t.mappingAria}>
             <p className="panel-head">
-              <span className="panel-head-el">ΑΝΤΙΣΤΟΙΧΙΣΗ</span> {t.mapHead}
+              <span className="panel-head-el">{t.mapCaps}</span> {t.mapHead}
             </p>
 
             <div className="map-controls">
@@ -541,7 +536,8 @@ export default function App() {
 
             {!mappingValid && (
               <p className="caution">
-                <span className="caution-el">ΠΡΟΣΟΧΗ</span> {t.cautionMap}
+                <span className="caution-el">{t.cautionCaps}</span>{' '}
+                {t.cautionMap}
               </p>
             )}
           </section>
@@ -554,9 +550,7 @@ export default function App() {
               {bank === 'piraeus' && stmt && (
                 <>
                   <div className="sum-cell">
-                    <span className="sum-label">
-                      ΛΟΓΑΡΙΑΣΜΟΣ <i>Account</i>
-                    </span>
+                    <span className="sum-label">{t.sumAccount}</span>
                     <span className="sum-value mono">
                       {stmt.iban
                         ? `${stmt.iban.slice(0, 4)} ···· ${stmt.iban.slice(-4)}`
@@ -564,9 +558,7 @@ export default function App() {
                     </span>
                   </div>
                   <div className="sum-cell">
-                    <span className="sum-label">
-                      ΠΕΡΙΟΔΟΣ <i>Period</i>
-                    </span>
+                    <span className="sum-label">{t.sumPeriod}</span>
                     <span className="sum-value mono">
                       {stmt.periodFrom && stmt.periodTo
                         ? `${stmt.periodFrom} – ${stmt.periodTo}`
@@ -576,39 +568,29 @@ export default function App() {
                 </>
               )}
               <div className="sum-cell">
-                <span className="sum-label">
-                  ΚΙΝΗΣΕΙΣ <i>Entries</i>
-                </span>
+                <span className="sum-label">{t.sumEntries}</span>
                 <span className="sum-value mono">{sureRows.length}</span>
               </div>
               {result.skipped > 0 && (
                 <div className="sum-cell">
-                  <span className="sum-label">
-                    ΕΚΤΟΣ <i>Skipped</i>
-                  </span>
+                  <span className="sum-label">{t.sumSkipped}</span>
                   <span className="sum-value mono">{result.skipped}</span>
                 </div>
               )}
               <div className="sum-cell">
-                <span className="sum-label">
-                  ΠΙΣΤΩΣΕΙΣ <i>In</i>
-                </span>
+                <span className="sum-label">{t.sumIn}</span>
                 <span className="sum-value mono sum-pos">
                   +{eur.format(totals.credit)}
                 </span>
               </div>
               <div className="sum-cell">
-                <span className="sum-label">
-                  ΧΡΕΩΣΕΙΣ <i>Out</i>
-                </span>
+                <span className="sum-label">{t.sumOut}</span>
                 <span className="sum-value mono sum-neg">
                   {eur.format(totals.debit)}
                 </span>
               </div>
               <div className="sum-cell">
-                <span className="sum-label">
-                  ΥΠΟΛΟΙΠΟ <i>Net</i>
-                </span>
+                <span className="sum-label">{t.sumNet}</span>
                 <span
                   className={`sum-value mono ${
                     totals.net < 0 ? 'sum-neg' : 'sum-pos'
@@ -670,7 +652,7 @@ export default function App() {
                 </button>
                 <button className="btn-exit" onClick={download}>
                   <span>
-                    <span className="btn-exit-el">ΕΞΟΔΟΣ</span>
+                    <span className="btn-exit-el">{t.exitCaps}</span>
                     <span className="btn-exit-en">
                       {t.downloadCsv} · {sureRows.length} {t.rows}
                     </span>
@@ -684,21 +666,11 @@ export default function App() {
               <table>
                 <thead>
                   <tr>
-                    <th>
-                      ΗΜ/ΝΙΑ <i>date</i>
-                    </th>
-                    <th>
-                      ΟΝΟΜΑ <i>name</i>
-                    </th>
-                    <th>
-                      ΚΑΤΗΓΟΡΙΑ <i>category</i>
-                    </th>
-                    <th className="th-amount">
-                      ΠΟΣΟ <i>amount</i>
-                    </th>
-                    <th>
-                      ΣΗΜΕΙΩΣΕΙΣ <i>notes</i>
-                    </th>
+                    <th>{t.thDate}</th>
+                    <th>{t.thName}</th>
+                    <th>{t.thCategory}</th>
+                    <th className="th-amount">{t.thAmount}</th>
+                    <th>{t.thNotes}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -749,8 +721,7 @@ export default function App() {
 function HereMarker({ label }: { label: string }) {
   return (
     <span className="here-marker">
-      <span className="here-el">ΒΡΙΣΚΕΣΤΕ ΕΔΩ</span>
-      <span className="here-en">{label}</span>
+      <span className="here-el">{label}</span>
     </span>
   )
 }

@@ -43,8 +43,12 @@ floor) / 12 / 13 / 14 (base) / 16 / 20 / 25 / 34px. No fluid clamp, no
 display font in labels. Fonts are self-hosted via @fontsource — the privacy
 claim must survive a network-tab check, so no third-party font CDN.
 
-Bilingual signage labels are the world's voice: small Greek caps (Condensed,
-tracked) above or beside the English. Body copy is sentence case.
+Signage caps (Condensed, tracked, uppercase) are the world's voice. They are
+fully localised: English locale shows English caps (EXIT, ATTENTION,
+ACCOUNT…), Greek locale shows Greek caps (ΕΞΟΔΟΣ, ΠΡΟΣΟΧΗ, ΛΟΓΑΡΙΑΣΜΟΣ…) —
+user decision, July 2026. Greek caps strings are stored pre-uppercased and
+accent-free in `src/i18n.ts`; never uppercase Greek via CSS alone. Body copy
+is sentence case.
 
 ## Components
 

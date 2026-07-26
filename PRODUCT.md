@@ -62,8 +62,9 @@ types, IBAN); UI language is English. Statements are sensitive financial data.
 - Name pinned by the user (July 2026): "Sure transaction file formatter".
 - The footer and README link to https://apostpapad.com (the maintainer's
   site) — keep these backlinks; they exist for SEO.
-- UI is localised: English default, Greek option; the bilingual Greek/English
-  signage pairs stay bilingual in both locales (visual identity).
+- UI is localised: English default, Greek option. Fully monolingual per
+  locale (user decision, July 2026): English mode shows no Greek anywhere,
+  Greek mode no English — signage caps included.
 
 ## Evidence on Hand
 
